@@ -1646,3 +1646,43 @@
     transform: none;
   }
 }
+/* ================= Desk stand: slanted L-shaped acrylic holder with a card sticker ================= */
+@property --p { syntax: "<length>"; initial-value: 34px; inherits: true; }
+.stand__visual { min-height: 580px; background: none; }
+.holder { position: relative; width: 290px; height: 430px; margin-bottom: 60px; transform-style: preserve-3d;  }
+@keyframes holderSway { 50% { transform: rotateY(3deg); } 0%, 100% { transform: rotateY(-3deg); } }
+.holder__panel {
+  position: absolute; inset: 0; transform-origin: 50% 100%; transform: rotateX(9deg); transform-style: preserve-3d;
+  border-radius: 10px 10px 4px 4px; border: 1px solid #fff;
+  background: linear-gradient(160deg, #ffffff 0%, #fdfbf9 55%, #f3eeea 100%);
+  box-shadow: none;
+}
+/* 3 mm acrylic thickness: right edge and top edge */
+.holder__panel::before { content: ""; position: absolute; left: 100%; top: 0; width: 9px; height: 100%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(#f2ece7, #cdc2b9); }
+.holder__panel::after { content: ""; position: absolute; bottom: 100%; left: 0; width: 100%; height: 9px; transform-origin: 50% 100%; transform: rotateX(90deg); background: linear-gradient(90deg, #fff, #ddd2c9); }
+.holder__strip { display: none; position: absolute; left: 9px; top: 7%; width: 7px; height: 60%; border-radius: 4px; background: linear-gradient(90deg, rgba(104,45,67,.12), rgba(255,255,255,.95)); }
+.holder__shine { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.holder__shine::before { content: ""; position: absolute; top: -40%; left: -70%; width: 38%; height: 180%; background: linear-gradient(90deg, transparent, rgba(104,45,67,.05), transparent); transform: rotate(18deg); animation: shine 6s ease-in-out infinite; }
+.holder__bend { position: absolute; left: 0; bottom: -7px; width: 100%; height: 16px; border-radius: 0 0 8px 8px; background: linear-gradient(#fff, rgba(104,45,67,.18)); }
+/* the foot of the L: bends forward and lies flat on the desk */
+.holder__foot {
+  position: absolute; left: 0; top: 100%; width: 100%; height: 200px; transform-origin: 50% 0; transform: rotateX(-90deg) translateZ(2px);
+  border-radius: 0 0 10px 10px; border: 1px solid #fff;
+  background: linear-gradient(180deg, #f1ece7, #ffffff);
+  box-shadow: none;
+}
+.holder__shadow { position: absolute; left: -3%; top: 100%; width: 106%; height: 215px; transform-origin: 50% 0; transform: rotateX(-90deg) translateZ(3px); background: radial-gradient(closest-side at 50% 45%, rgba(60,25,38,.16), rgba(60,25,38,0)); }
+/* the card sticker stuck on the front face, with a peeling corner */
+.sticker { --p: 34px; position: absolute; left: 15px; right: 15px; top: 17px; bottom: 44px; transform: translateZ(2px); filter: none; transition: --p .5s var(--ease, ease); }
+.sticker__in {
+  width: 100%; height: 100%; padding: 20px 14px 18px; border-radius: 10px; text-align: center; background: #F6ECE1; color: #682D43; box-shadow: 0 0 0 1px rgba(104,45,67,.07);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.sticker__peel { position: absolute; right: 0; bottom: 0; width: var(--p); height: var(--p); clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(135deg, #fff 25%, #e1cdc4); }
+@media (max-width: 640px) { .holder { scale: .8; margin-bottom: 70px; } .stand__visual { min-height: 500px; } }
+@media (prefers-reduced-motion: reduce) { .holder, .holder__shine::before { animation: none; } }
+.acrylic { transform: rotateX(16deg) rotateY(-30deg) !important; transition: none !important; }
+
+/* left edge thickness, visible in the side view */
+.holder__edge { position: absolute; right: 100%; top: 0; width: 9px; height: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(#f2ece7, #cdc2b9); }
+.stand__visual { perspective-origin: 50% -45%; }

@@ -123,18 +123,6 @@
     if(on) cell.className="on"; qrMini.append(cell);
   }
 
-  /* ---------- Desk stand follows cursor ---------- */
-  const acrylic = $("#acrylic");
-  if (fine && acrylic && !reduce) {
-    const stand = acrylic.closest(".stand");
-    stand.addEventListener("pointermove", (e) => {
-      const r = stand.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      acrylic.style.transform = `rotateY(${-22 + x * 30}deg) rotateX(${6 - y * 14}deg)`;
-    });
-    stand.addEventListener("pointerleave", () => (acrylic.style.transform = ""));
-  }
-
   /* ---------- QR pixels assemble when visible ---------- */
   const qr = $("#qr");
   if (qr) {
